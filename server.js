@@ -1,8 +1,9 @@
+   require('dotenv').config();
 const dns = require("node:dns");
 dns.setServers(["1.1.1.1", "1.0.0.1"]);
 
 if(process.env.NODE_ENV !="production"){
-    require('dotenv').config();
+
 }
 const express = require("express");
 const app = express();

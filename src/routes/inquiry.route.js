@@ -10,15 +10,19 @@ const validateInquiry = [
   body("name").notEmpty().withMessage("Name is required"),
 
   body("mobile")
-    .notEmpty()
-    .withMessage("Mobile is required")
-    .isLength({ min: 10, max: 10 })
-    .withMessage("Mobile must be 10 digits"),
+    .optional({ values: "falsy" })
+    .matches(/^\d{10,15}$/)
+    .withMessage("Mobile must be 10 to 15 digits"),
 
   body("email")
-    .optional()
+    .notEmpty()
+    .withMessage("Email is required")
     .isEmail()
     .withMessage("Invalid email"),
+
+  body("message")
+    .notEmpty()
+    .withMessage("Message is required"),
 
   body("type")
     .isIn(["contact", "consultation"])

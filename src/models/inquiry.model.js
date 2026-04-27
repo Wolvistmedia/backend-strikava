@@ -15,12 +15,12 @@ const inquirySchema = new mongoose.Schema(
     },
     mobile: {
       type: String,
-      required: true,
-      match: [/^[0-9]{10}$/, "Mobile must be 10 digits"],
+      required: false,
+      match: [/^\d{10,15}$/, "Mobile must be 10 to 15 digits"],
     },
     course: {
       type: String,
-      enum: ["cloud", "aws", "cyber", "devops"],
+      trim: true,
     },
     message: {
       type: String,
