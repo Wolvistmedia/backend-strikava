@@ -1,13 +1,10 @@
-   require('dotenv').config();
+require("dotenv").config();
 const dns = require("node:dns");
 dns.setServers(["1.1.1.1", "1.0.0.1"]);
 
-if(process.env.NODE_ENV !="production"){
-
-}
 const express = require("express");
 const app = express();
-const PORT = 8080;
+const PORT = process.env.PORT || 8080;
 const cors = require("cors");
 
 const connectDB = require("./src/config/db");
@@ -22,6 +19,10 @@ app.use(express.json());
 connectDB();
 
 app.use("/inquiry", inquiryRoutes);
+
+app.get("/", (req, res) => {
+  res.status(200).json({ message: "Backend is running" });
+});
 
 
 app.use((err, req, res, next) => {
